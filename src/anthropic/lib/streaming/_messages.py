@@ -505,6 +505,10 @@ def accumulate_event(
         current_snapshot.stop_sequence = event.delta.stop_sequence
         current_snapshot.usage.output_tokens = event.usage.output_tokens
 
+        # Propagate container from delta (needed for code_execution tool continuation)
+        if getattr(event.delta, "container", None) is not None:
+            current_snapshot.container = event.delta.container
+
         # Update other usage fields if they exist in the event
         if event.usage.input_tokens is not None:
             current_snapshot.usage.input_tokens = event.usage.input_tokens
